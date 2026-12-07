@@ -1,0 +1,776 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hotel Nusantara Jaya</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: #26313c;
+    background: #fff;
+}
+
+:root {
+    --navy: #102b46;
+    --gold: #c9a45c;
+    --light: #f7f6f2;
+}
+
+header {
+    background: white;
+    padding: 18px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 15px #00000010;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    color: var(--navy);
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+nav {
+    display: flex;
+    gap: 27px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #333;
+    font-size: 13px;
+    font-weight: 500;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: var(--gold);
+}
+
+.nav-btn {
+    background: var(--navy);
+    color: white;
+    padding: 11px 20px;
+    text-decoration: none;
+    font-size: 12px;
+    border-radius: 4px;
+}
+
+.hero {
+    height: 620px;
+    background:
+    linear-gradient(90deg, #071b30c9, #071b3040),
+    url('https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=2000&q=90');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    padding: 0 10%;
+    color: white;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.hero small {
+    color: #e7c780;
+    letter-spacing: 4px;
+    font-size: 12px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 60px;
+    line-height: 1.2;
+    margin: 20px 0;
+}
+
+.hero p {
+    font-size: 14px;
+    line-height: 2;
+    color: #eeeeee;
+    margin-bottom: 30px;
+}
+
+.gold-btn {
+    display: inline-block;
+    background: var(--gold);
+    color: white;
+    text-decoration: none;
+    padding: 15px 28px;
+    border-radius: 3px;
+    font-size: 13px;
+    transition: .3s;
+    border: none;
+    cursor: pointer;
+}
+
+.gold-btn:hover {
+    background: #a98643;
+    transform: translateY(-3px);
+}
+
+.booking {
+    background: white;
+    max-width: 1050px;
+    margin: -45px auto 80px;
+    position: relative;
+    padding: 30px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    box-shadow: 0 10px 35px #00000015;
+    border-bottom: 3px solid var(--gold);
+}
+
+.booking label {
+    font-size: 11px;
+    color: #777;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.booking input,
+.booking select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    background: white;
+    outline: none;
+    font-family: inherit;
+}
+
+.booking button {
+    width: 100%;
+    height: 44px;
+    margin-top: 21px;
+}
+
+.section {
+    padding: 70px 9%;
+}
+
+.heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.heading small {
+    color: var(--gold);
+    letter-spacing: 3px;
+    font-weight: 600;
+}
+
+.heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    color: var(--navy);
+    margin-top: 12px;
+}
+
+.heading p {
+    font-size: 13px;
+    color: #888;
+    margin-top: 12px;
+}
+
+.about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.about img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+}
+
+.about h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    color: var(--navy);
+    margin: 15px 0;
+}
+
+.about p {
+    color: #777;
+    line-height: 2;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.rooms {
+    background: var(--light);
+}
+
+.room-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.room-card {
+    background: white;
+    box-shadow: 0 5px 20px #00000008;
+    transition: .3s;
+}
+
+.room-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px #00000015;
+}
+
+.room-card img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+}
+
+.room-info {
+    padding: 23px;
+}
+
+.room-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--navy);
+}
+
+.room-info p {
+    font-size: 12px;
+    color: #888;
+    margin: 12px 0;
+    line-height: 1.8;
+}
+
+.price {
+    color: var(--gold);
+    font-weight: 700;
+    font-size: 18px;
+}
+
+.price span {
+    font-size: 11px;
+    color: #999;
+    font-weight: normal;
+}
+
+.facilities {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    text-align: center;
+}
+
+.facility {
+    padding: 35px 15px;
+    background: var(--light);
+    transition: .3s;
+}
+
+.facility:hover {
+    background: var(--navy);
+    color: white;
+}
+
+.facility .icon {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.facility h3 {
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+
+.facility p {
+    font-size: 11px;
+    color: #999;
+    line-height: 1.7;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.gallery img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    transition: .4s;
+}
+
+.gallery img:hover {
+    transform: scale(1.03);
+}
+
+.cta {
+    padding: 90px 20px;
+    text-align: center;
+    background:
+    linear-gradient(#102b46d9, #102b46d9),
+    url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1500&q=85') center/cover;
+    color: white;
+}
+
+.cta h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.cta p {
+    color: #ddd;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+footer {
+    background: #091d30;
+    color: white;
+    padding: 55px 9% 20px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 40px;
+}
+
+footer h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold);
+    margin-bottom: 20px;
+}
+
+footer p, footer a {
+    font-size: 12px;
+    line-height: 2.2;
+    color: #bbb;
+    text-decoration: none;
+}
+
+.copyright {
+    border-top: 1px solid #ffffff20;
+    margin-top: 40px;
+    padding-top: 20px;
+    text-align: center;
+    font-size: 11px;
+    color: #888;
+}
+
+@media(max-width: 768px) {
+    header {
+        padding: 15px 5%;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+
+    nav {
+        width: 100%;
+        overflow-x: auto;
+        gap: 20px;
+        padding: 5px 0;
+    }
+
+    nav a {
+        white-space: nowrap;
+        font-size: 11px;
+    }
+
+    .nav-btn {
+        display: none;
+    }
+
+    .hero {
+        height: 520px;
+        padding: 0 7%;
+    }
+
+    .hero h1 {
+        font-size: 40px;
+    }
+
+    .booking {
+        margin: 20px;
+        grid-template-columns: 1fr 1fr;
+        padding: 20px;
+    }
+
+    .section {
+        padding: 55px 6%;
+    }
+
+    .heading h2 {
+        font-size: 30px;
+    }
+
+    .about {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .room-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .facilities {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .gallery {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .gallery img {
+        height: 160px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .cta h2 {
+        font-size: 30px;
+    }
+}
+
+@media(max-width: 380px) {
+    .booking {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">NUSANTARA <span>JAYA.</span></div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">Tentang</a>
+        <a href="#rooms">Kamar</a>
+        <a href="#facilities">Fasilitas</a>
+        <a href="#gallery">Galeri</a>
+        <a href="#contact">Kontak</a>
+    </nav>
+
+    <a href="#booking" class="nav-btn">BOOK NOW</a>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <small>WELCOME TO NUSANTARA JAYA</small>
+        <h1>Pengalaman Menginap yang Istimewa</h1>
+        <p>
+            Nikmati kenyamanan, kemewahan, dan pelayanan
+            terbaik dalam satu tempat. Jadikan setiap
+            momen menginap Anda lebih berkesan bersama
+            Hotel Nusantara Jaya.
+        </p>
+        <a href="#rooms" class="gold-btn">JELAJAHI KAMAR</a>
+    </div>
+</section>
+
+<!-- BOOKING -->
+<section class="booking" id="booking">
+    <div>
+        <label>CHECK IN</label>
+        <input type="date" id="checkin">
+    </div>
+
+    <div>
+        <label>CHECK OUT</label>
+        <input type="date" id="checkout">
+    </div>
+
+    <div>
+        <label>JUMLAH TAMU</label>
+        <select id="guests">
+            <option>1 Orang</option>
+            <option>2 Orang</option>
+            <option>3 Orang</option>
+            <option>4 Orang</option>
+            <option>5 Orang</option>
+        </select>
+    </div>
+
+    <div>
+        <button class="gold-btn" onclick="bookingHotel()">
+            CARI KAMAR
+        </button>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+    <div class="about">
+        <img src="https://images.unsplash.com/photo-1564501049412-61c2a3083791?auto=format&fit=crop&w=1000&q=85" alt="Hotel Nusantara Jaya">
+
+        <div>
+            <small style="color:#c9a45c;letter-spacing:3px">
+                ABOUT OUR HOTEL
+            </small>
+
+            <h2>Selamat Datang di Hotel Nusantara Jaya</h2>
+
+            <p>
+                Hotel Nusantara Jaya hadir untuk memberikan
+                pengalaman menginap yang nyaman, menyenangkan,
+                dan berkesan bagi setiap tamu.
+            </p>
+
+            <p>
+                Dengan desain interior elegan, fasilitas
+                modern, serta pelayanan yang ramah,
+                kami berkomitmen menjadikan setiap kunjungan
+                Anda terasa istimewa.
+            </p>
+
+            <a href="#facilities" class="gold-btn">
+                LEBIH LANJUT
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ROOMS -->
+<section class="section rooms" id="rooms">
+    <div class="heading">
+        <small>OUR ACCOMMODATION</small>
+        <h2>Pilihan Kamar Kami</h2>
+        <p>Pilih kamar terbaik untuk kenyamanan istirahat Anda.</p>
+    </div>
+
+    <div class="room-grid">
+
+        <div class="room-card">
+            <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=800&q=85" alt="Standard Room">
+            <div class="room-info">
+                <h3>Standard Room</h3>
+                <p>Kamar nyaman dengan fasilitas lengkap untuk pengalaman menginap yang menyenangkan.</p>
+                <div class="price">Rp350.000 <span>/ malam</span></div>
+            </div>
+        </div>
+
+        <div class="room-card">
+            <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&q=85" alt="Deluxe Room">
+            <div class="room-info">
+                <h3>Deluxe Room</h3>
+                <p>Ruangan lebih luas dengan desain modern dan suasana yang elegan.</p>
+                <div class="price">Rp550.000 <span>/ malam</span></div>
+            </div>
+        </div>
+
+        <div class="room-card">
+            <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=800&q=85" alt="Suite Room">
+            <div class="room-info">
+                <h3>Executive Suite</h3>
+                <p>Pengalaman menginap eksklusif dengan kenyamanan dan kemewahan ekstra.</p>
+                <div class="price">Rp850.000 <span>/ malam</span></div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- FACILITIES -->
+<section class="section" id="facilities">
+    <div class="heading">
+        <small>HOTEL FACILITIES</small>
+        <h2>Fasilitas Kami</h2>
+        <p>Berbagai fasilitas untuk menunjang kenyamanan Anda.</p>
+    </div>
+
+    <div class="facilities">
+
+        <div class="facility">
+            <div class="icon">🏊</div>
+            <h3>Swimming Pool</h3>
+            <p>Kolam renang untuk bersantai.</p>
+        </div>
+
+        <div class="facility">
+            <div class="icon">🍽️</div>
+            <h3>Restaurant</h3>
+            <p>Beragam hidangan pilihan.</p>
+        </div>
+
+        <div class="facility">
+            <div class="icon">📶</div>
+            <h3>Free WiFi</h3>
+            <p>Internet cepat untuk tamu.</p>
+        </div>
+
+        <div class="facility">
+            <div class="icon">🚗</div>
+            <h3>Parking Area</h3>
+            <p>Area parkir yang nyaman.</p>
+        </div>
+
+        <div class="facility">
+            <div class="icon">❄️</div>
+            <h3>Air Conditioner</h3>
+            <p>Kamar dengan pendingin udara.</p>
+        </div>
+
+        <div class="facility">
+            <div class="icon">🛎️</div>
+            <h3>Room Service</h3>
+            <p>Pelayanan untuk kebutuhan kamar.</p>
+        </div>
+
+        <div class="facility">
+            <div class="icon">💪</div>
+            <h3>Fitness Center</h3>
+            <p>Fasilitas olahraga.</p>
+        </div>
+
+        <div class="facility">
+            <div class="icon">🧖</div>
+            <h3>Spa & Relax</h3>
+            <p>Area relaksasi untuk tamu.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- GALLERY -->
+<section class="section" id="gallery" style="background:#f7f6f2">
+    <div class="heading">
+        <small>OUR GALLERY</small>
+        <h2>Galeri Hotel</h2>
+        <p>Temukan suasana dan kenyamanan Hotel Nusantara Jaya.</p>
+    </div>
+
+    <div class="gallery">
+        <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=800&q=85" alt="Hotel">
+        <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=800&q=85" alt="Kolam renang">
+        <img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=800&q=85" alt="Kamar hotel">
+        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=85" alt="Restoran">
+        <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=800&q=85" alt="Interior kamar">
+        <img src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=800&q=85" alt="Kamar hotel">
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+    <h2>Wujudkan Pengalaman Menginap Terbaik</h2>
+    <p>Kenyamanan dan pelayanan istimewa menanti kedatangan Anda.</p>
+    <a href="#booking" class="gold-btn">PESAN SEKARANG</a>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+    <div class="footer-grid">
+
+        <div>
+            <h3>HOTEL NUSANTARA JAYA</h3>
+            <p>
+                Tempat terbaik untuk menikmati kenyamanan,
+                kemewahan, dan pelayanan yang istimewa.
+                Jadikan pengalaman menginap Anda lebih berkesan.
+            </p>
+        </div>
+
+        <div>
+            <h3>Quick Links</h3>
+            <p><a href="#home">Home</a></p>
+            <p><a href="#about">Tentang Kami</a></p>
+            <p><a href="#rooms">Pilihan Kamar</a></p>
+            <p><a href="#facilities">Fasilitas</a></p>
+        </div>
+
+        <div>
+            <h3>Contact Us</h3>
+            <p>📍 Alamat hotel</p>
+            <p>📞 Nomor telepon hotel</p>
+            <p>✉️ Email hotel</p>
+            <p>🌐 Hotel Nusantara Jaya</p>
+        </div>
+
+    </div>
+
+    <div class="copyright">
+        © 2026 Hotel Nusantara Jaya. All Rights Reserved.
+    </div>
+</footer>
+
+<script>
+const checkin = document.getElementById("checkin");
+const checkout = document.getElementById("checkout");
+
+const today = new Date().toISOString().split("T")[0];
+
+checkin.min = today;
+checkout.min = today;
+
+checkin.addEventListener("change", function() {
+    checkout.min = this.value;
+
+    if (checkout.value && checkout.value <= this.value) {
+        checkout.value = "";
+    }
+});
+
+function bookingHotel() {
+    const masuk = checkin.value;
+    const keluar = checkout.value;
+    const tamu = document.getElementById("guests").value;
+
+    if (!masuk || !keluar) {
+        alert("Silakan pilih tanggal check-in dan check-out!");
+        return;
+    }
+
+    if (keluar <= masuk) {
+        alert("Tanggal check-out harus setelah check-in!");
+        return;
+    }
+
+    alert(
+        "Pencarian kamar berhasil!\n\n" +
+        "Check-in: " + masuk +
+        "\nCheck-out: " + keluar +
+        "\nJumlah tamu: " + tamu +
+        "\n\nSilakan hubungi pihak hotel untuk konfirmasi pemesanan."
+    );
+}
+</script>
+
+</body>
+</html>
